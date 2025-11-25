@@ -7,19 +7,14 @@
 }:
 
 {
-  env.GREET = "devenv";
-
-  packages = [ pkgs.git ];
-
-  # languages.rust.enable = true;
-
-  # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";
-
-  # services.postgres.enable = true;
-
-  scripts.hello.exec = ''
-    echo hello from $GREET
-  '';
+  imports = [
+    ./env.nix
+    ./scripts.nix
+    ./packages.nix
+    ./services.nix
+    ./languages.nix
+    ./processes.nix
+  ];
 
   enterShell = ''
     hello         # Run scripts directly
